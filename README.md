@@ -29,3 +29,10 @@ The separate tutorial covers twelve chapters with interactive smoothing and slid
 `classifier.js` and `training-lab.js` are retained for reference but no longer loaded by the main application.
 
 The training capture button changes from Record example to Cancel countdown / Cancel recording, then returns to Record example after completion.
+
+
+### Event annotation
+
+During a movement trial, enter an optional event label in the recording overlay and click Mark event or press M (outside text inputs). After recording, select the saved trial and click Review recording. Scrub to a timestamp or click the graph, add a label and event, or edit existing event timestamps and labels, jump to events, and delete markers. JSON and marker CSV exports include the revised annotations. Markers do not automatically create classifier examples. No video is stored.
+
+Dynamic training, held-out evaluation and live inference use the same fixed sample count derived from the selected window at 30 Hz. Stride changes prediction frequency, not model input size. The actual first-to-last sample span is (frames - 1) / 30 seconds. Changing the trained input window requires a compatible dataset and retraining.
